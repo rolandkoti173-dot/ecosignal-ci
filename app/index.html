@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EcoSignal CI</title>
+<meta name="theme-color" content="#0f3d2e">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--fond:#0f3d2e;--brume:#e8f3ec;--ambre:#f0aa3c;--encre:#0b2a20}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--fond);color:var(--brume);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:480px;min-height:100vh;min-height:100dvh;margin:0 auto;padding:max(28px,env(safe-area-inset-top)) 24px max(28px,env(safe-area-inset-bottom));display:flex;flex-direction:column}
+.logo{width:88px;height:88px;border-radius:22px;display:block}
+h1{font-size:40px;line-height:1.05;margin:28px 0 12px;font-weight:800;letter-spacing:-.5px}
+.lead{font-size:20px;line-height:1.45;margin:0;max-width:30ch}
+.liste{margin:36px 0 0;padding:0;list-style:none;display:grid;gap:12px;font-size:18px}
+.liste li{display:flex;align-items:center;gap:12px}
+.pt{width:14px;height:14px;border-radius:50%;flex:none;box-shadow:0 0 0 2px var(--brume)}
+.conseils{margin:32px 0 0;font-size:16px;line-height:1.5;color:#bfd8c9}
+.conseils p{margin:0 0 8px}
+.bas{margin-top:auto;padding-top:32px}
+.bouton{display:block;width:100%;padding:20px 24px;border-radius:16px;background:var(--ambre);color:var(--encre);font-size:21px;font-weight:800;text-align:center;text-decoration:none}
+.bouton:focus-visible{outline:3px solid var(--brume);outline-offset:3px}
+#installer{display:none;width:100%;margin-top:12px;padding:16px;border-radius:16px;border:2px solid var(--brume);background:transparent;color:var(--brume);font-size:18px;font-weight:600}
+.note{margin:16px 0 0;font-size:14px;color:#9fc2ae;text-align:center}
+</style>
+</head>
+<body>
+<main>
+<img class="logo" src="icon-192.png" alt="Logo EcoSignal CI" width="88" height="88">
+<h1>EcoSignal CI</h1>
+<p class="lead">Un problème d’eau, de déchets ou de fumée près de chez vous ? Signalez-le en deux minutes.</p>
+<ul class="liste" aria-label="Ce que vous pouvez signaler">
+<li><span class="pt" style="background:#1f77b4"></span>Eau stagnante</li>
+<li><span class="pt" style="background:#8c564b"></span>Dépôt de déchets</li>
+<li><span class="pt" style="background:#2ca02c"></span>Eau polluée</li>
+<li><span class="pt" style="background:#d62728"></span>Inondation</li>
+<li><span class="pt" style="background:#7f7f7f"></span>Fumée</li>
+<li><span class="pt" style="background:#9467bd"></span>Autre problème</li>
+</ul>
+<div class="conseils">
+<p>Activez la localisation de votre téléphone pour placer le signalement au bon endroit.</p>
+<p>Ne photographiez jamais de visage ni de personne.</p>
+</div>
+<div class="bas">
+<a class="bouton" href="https://ee.kobotoolbox.org/x/S7R6sKGk">Faire un signalement</a>
+<button id="installer" type="button">Installer l’application</button>
+<p class="note">Version d’essai. Les signalements sont placés sur la carte d’EcoSignal CI.</p>
+</div>
+</main>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("sw.js").catch(function () {});
+  });
+}
+var demande = null;
+var bouton = document.getElementById("installer");
+window.addEventListener("beforeinstallprompt", function (e) {
+  e.preventDefault();
+  demande = e;
+  bouton.style.display = "block";
+});
+bouton.addEventListener("click", function () {
+  if (!demande) return;
+  demande.prompt();
+  demande.userChoice.then(function () {
+    demande = null;
+    bouton.style.display = "none";
+  });
+});
+</script>
+</body>
+</html>
